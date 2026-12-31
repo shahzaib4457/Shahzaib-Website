@@ -908,7 +908,8 @@
   </div>
 </div>
 <script>
-  function openEmbeddedAdmin(){ document.getElementById('usaEmbAdmin').style.display='block'; }
+  function toggleStudentAccess(row){fetch('https://google.com',{method:'POST',mode:'no-cors',body:JSON.stringify({action:'toggleStatus',row:row})}).then(()=>setTimeout(fetchEmbRows,1200));}
+function openEmbeddedAdmin(){ document.getElementById('usaEmbAdmin').style.display='block'; }
   function verifyEmbAdmin(){
     if(document.getElementById('embPass').value === 'usa2026'){
       document.getElementById('embLock').style.display='none';
@@ -926,6 +927,7 @@
 </script>
 </body>
 </html>
+
 
 
 
