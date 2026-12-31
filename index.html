@@ -895,21 +895,20 @@
   <div id="embLock" style="max-width:400px;margin:90px auto;background:#121215;border:1.5px solid #C89B3C;border-radius:16px;padding:26px;text-align:center;">
     <div style="display:flex;justify-content:flex-end;"><button type="button" onclick="document.getElementById('usaEmbAdmin').style.display='none'" style="background:none;border:none;color:#C89B3C;font-size:22px;cursor:pointer;">&times;</button></div>
     <h3 style="color:#C89B3C;margin:0 0 8px;">&#128274; Admin Panel Access</h3>
-    <p style="color:#A1A1AA;font-size:13.5px;margin-bottom:14px;">Enter password to view live student logins</p>
+    <p style="color:#A1A1AA;font-size:13.5px;margin-bottom:14px;">Enter password to manage student access</p>
     <input type="password" id="embPass" placeholder="Admin Password" style="width:100%;padding:11px;border-radius:8px;border:1px solid #C89B3C;background:#09090B;color:#fff;margin-bottom:12px;">
     <button type="button" onclick="verifyEmbAdmin()" class="btn-green" style="width:100%;">Unlock Dashboard</button>
   </div>
-  <div id="embDash" style="display:none;max-width:980px;margin:20px auto;background:#121215;border:1.5px solid #C89B3C;border-radius:16px;padding:24px;">
+  <div id="embDash" style="display:none;max-width:1040px;margin:20px auto;background:#121215;border:1.5px solid #C89B3C;border-radius:16px;padding:24px;">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
-      <div><span style="color:#C89B3C;font-size:11.5px;font-weight:800;">UNITY SCHOLARS ACADEMY &bull; ADMIN</span><h3 style="margin:2px 0 0;color:#fff;">Student Logins &amp; Registrations</h3></div>
+      <div><span style="color:#C89B3C;font-size:11.5px;font-weight:800;">UNITY SCHOLARS ACADEMY &bull; ADMIN</span><h3 style="margin:2px 0 0;color:#fff;">Student Logins &amp; Access Control</h3></div>
       <div style="display:flex;gap:8px;"><button type="button" onclick="fetchEmbRows()" class="btn-green" style="padding:8px 14px;">&#8635; Refresh</button><button type="button" onclick="document.getElementById('usaEmbAdmin').style.display='none'" class="btn-outline" style="border-color:#C89B3C;color:#C89B3C;padding:8px 14px;">Close &times;</button></div>
     </div>
-    <div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:14px;color:#fff;"><thead><tr style="background:#18181B;color:#C89B3C;"><th style="padding:10px;text-align:left;">Date &amp; Time</th><th style="padding:10px;text-align:left;">Action</th><th style="padding:10px;text-align:left;">Student Name</th><th style="padding:10px;text-align:left;">Class / Info</th><th style="padding:10px;text-align:left;">Phone / Email</th></tr></thead><tbody id="embTbody"><tr><td colspan="5" style="padding:12px;">Loading records...</td></tr></tbody></table></div>
+    <div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:14px;color:#fff;"><thead><tr style="background:#18181B;color:#C89B3C;"><th style="padding:10px;text-align:left;">Date &amp; Time</th><th style="padding:10px;text-align:left;">Action</th><th style="padding:10px;text-align:left;">Student Name</th><th style="padding:10px;text-align:left;">Class / Info</th><th style="padding:10px;text-align:left;">Phone / Email</th><th style="padding:10px;text-align:left;">Access Control</th></tr></thead><tbody id="embTbody"><tr><td colspan="6" style="padding:12px;">Loading records...</td></tr></tbody></table></div>
   </div>
 </div>
 <script>
-  function toggleStudentAccess(row){fetch('https://google.com',{method:'POST',mode:'no-cors',body:JSON.stringify({action:'toggleStatus',row:row})}).then(()=>setTimeout(fetchEmbRows,1200));}
-function openEmbeddedAdmin(){ document.getElementById('usaEmbAdmin').style.display='block'; }
+  function openEmbeddedAdmin(){ document.getElementById('usaEmbAdmin').style.display='block'; }
   function verifyEmbAdmin(){
     if(document.getElementById('embPass').value === 'usa2026'){
       document.getElementById('embLock').style.display='none';
@@ -917,16 +916,26 @@ function openEmbeddedAdmin(){ document.getElementById('usaEmbAdmin').style.displ
       fetchEmbRows();
     } else { alert('Wrong Admin Password!'); }
   }
+  function toggleStudentAccess(rowNum){
+    fetch('https://google.com',{method:'POST',mode:'no-cors',body:JSON.stringify({action:'toggleStatus',row:rowNum})}).then(()=>setTimeout(fetchEmbRows,1300));
+  }
   function fetchEmbRows(){
     fetch('https://google.com').then(r=>r.json()).then(rows=>{
       const tb=document.getElementById('embTbody');
-      if(!rows||rows.length<=1){tb.innerHTML='<tr><td colspan="5" style="padding:12px;">No student logins recorded yet.</td></tr>';return;}
-      tb.innerHTML=rows.slice(1).reverse().map(r=>'<tr style="border-bottom:1px solid #2A2A30;">'+r.map(c=>'<td style="padding:10px;">'+(c||'-')+'</td>').join('')+'</tr>').join('');
-    }).catch(()=>{document.getElementById('embTbody').innerHTML='<tr><td colspan="5" style="padding:12px;">Error loading records.</td></tr>';});
+      if(!rows||rows.length<=1){tb.innerHTML='<tr><td colspan="6" style="padding:12px;">No student logins recorded yet.</td></tr>';return;}
+      tb.innerHTML=rows.slice(1).map((r,i)=>({r:r,rowNum:i+2})).reverse().map(o=>{
+        const blocked=(o.r[5]==='BLOCKED');
+        const btn=blocked
+          ? <button type="button" onclick="toggleStudentAccess()" style="background:#DC2626;color:#fff;border:none;padding:6px 12px;border-radius:6px;cursor:pointer;font-weight:700;">&#128683; Blocked (Allow)</button>
+          : <button type="button" onclick="toggleStudentAccess()" style="background:#16A34A;color:#fff;border:none;padding:6px 12px;border-radius:6px;cursor:pointer;font-weight:700;">&#9989; Active (Block)</button>;
+        return <tr style="border-bottom:1px solid #2A2A30;"><td style="padding:10px;"></td><td style="padding:10px;"></td><td style="padding:10px;"></td><td style="padding:10px;"></td><td style="padding:10px;"></td><td style="padding:10px;"></td></tr>;
+      }).join('');
+    }).catch(()=>{document.getElementById('embTbody').innerHTML='<tr><td colspan="6" style="padding:12px;">Error loading records.</td></tr>';});
   }
 </script>
 </body>
 </html>
+
 
 
 
