@@ -917,10 +917,10 @@
     } else { alert('Wrong Admin Password!'); }
   }
   function toggleStudentAccess(rowNum){
-    fetch('https://google.com',{method:'POST',mode:'no-cors',body:JSON.stringify({action:'toggleStatus',row:rowNum})}).then(()=>setTimeout(fetchEmbRows,1300));
+    fetch('https://google.comAKfycbx2eOiYvVK8ilPoTPIKnsAsaPTr-WKh3ahfe4KPgLQqQfbVDJFCZ1TBmDnIZhrqwHnQ/exec',{method:'POST',mode:'no-cors',body:JSON.stringify({action:'toggleStatus',row:rowNum})}).then(()=>setTimeout(fetchEmbRows,1300));
   }
   function fetchEmbRows(){
-    fetch('https://google.com').then(r=>r.json()).then(rows=>{
+    fetch('https://google.comAKfycbx2eOiYvVK8ilPoTPIKnsAsaPTr-WKh3ahfe4KPgLQqQfbVDJFCZ1TBmDnIZhrqwHnQ/exec').then(r=>r.json()).then(rows=>{
       const tb=document.getElementById('embTbody');
       if(!rows||rows.length<=1){tb.innerHTML='<tr><td colspan="6" style="padding:12px;">No student logins recorded yet.</td></tr>';return;}
       tb.innerHTML=rows.slice(1).map((r,i)=>({r:r,rowNum:i+2})).reverse().map(o=>{
@@ -935,6 +935,7 @@
 </script>
 </body>
 </html>
+
 
 
 
