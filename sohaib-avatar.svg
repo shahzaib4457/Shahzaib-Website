@@ -1,0 +1,24 @@
+﻿<svg xmlns="http://w3.org" viewBox="0 0 120 120" width="84" height="84">
+  <defs>
+    <linearGradient id="sohaibBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#064E3B"/>
+    </linearGradient>
+  </defs>
+  <rect width="120" height="120" rx="60" fill="url(#sohaibBg)"/>
+  <!-- Shoulders -->
+  <path d="M22 120 C28 92, 44 82, 60 82 C76 82, 92 92, 98 120 Z" fill="#1E293B"/>
+  <path d="M48 84 L60 102 L72 84" fill="#10B981"/>
+  <!-- Neck -->
+  <rect x="52" y="68" width="16" height="16" rx="6" fill="#E0AC8B"/>
+  <!-- Face -->
+  <ellipse cx="60" cy="52" rx="19" ry="23" fill="#EBC0A1"/>
+  <!-- Hair -->
+  <path d="M41 48 C41 31, 79 31, 79 48 C79 39, 71 35, 60 35 C49 35, 41 39, 41 48 Z" fill="#0F172A"/>
+  <!-- Neat Beard -->
+  <path d="M42 54 C42 69, 50 75, 60 75 C70 75, 78 69, 78 54 C75 64, 68 68, 60 68 C52 68, 45 64, 42 54 Z" fill="#1E293B"/>
+  <!-- Eyes & Smile -->
+  <circle cx="53" cy="50" r="2" fill="#0F172A"/>
+  <circle cx="67" cy="50" r="2" fill="#0F172A"/>
+  <path d="M55 61 Q60 64 65 61" stroke="#7C4A3A" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+</svg>

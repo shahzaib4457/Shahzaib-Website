@@ -1,0 +1,30 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 320" width="300" height="320">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B1914"/>
+      <stop offset="100%" stop-color="#143328"/>
+    </linearGradient>
+    <linearGradient id="hijab" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+  </defs>
+  <rect width="300" height="320" rx="18" fill="url(#bg)"/>
+  <circle cx="150" cy="115" r="78" fill="none" stroke="#EAB308" stroke-width="2" opacity="0.45"/>
+  <!-- Hijab Outer Drape -->
+  <path d="M72 135 C72 68, 228 68, 228 135 C235 205, 250 265, 265 320 L35 320 C50 265, 65 205, 72 135 Z" fill="url(#hijab)" stroke="#D6AD60" stroke-width="2"/>
+  <!-- Face -->
+  <ellipse cx="150" cy="128" rx="40" ry="48" fill="#F3C6A5"/>
+  <!-- Inner Hijab Frame -->
+  <path d="M108 118 C112 82, 188 82, 192 118 C192 152, 174 176, 150 176 C126 176, 108 152, 108 118 Z" fill="none" stroke="#EAB308" stroke-width="2.5"/>
+  <!-- Subtle Academic Details -->
+  <path d="M135 122 Q140 119 145 122" stroke="#1E293B" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M155 122 Q160 119 165 122" stroke="#1E293B" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M142 145 Q150 151 158 145" stroke="#9A5B4A" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <!-- Shoulders / Blazer -->
+  <path d="M62 320 C75 245, 110 220, 150 220 C190 220, 225 245, 238 320 Z" fill="#10B981" opacity="0.9"/>
+  <path d="M115 225 L150 275 L185 225" fill="#0B1914"/>
+  <!-- Gold Badge -->
+  <rect x="85" y="282" width="130" height="24" rx="12" fill="#0B1914" stroke="#EAB308" stroke-width="1.2"/>
+  <text x="150" y="298" font-family="sans-serif" font-size="11" font-weight="700" fill="#FDE047" text-anchor="middle">CEO &bull; TUSA</text>
+</svg>

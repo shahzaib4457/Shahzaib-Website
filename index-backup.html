@@ -1,0 +1,796 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Unity Scholars Academy (TUSA) | Empowering Minds, Building Futures</title>
+  <meta name="description" content="The Unity Scholars Academy (TUSA) — Playgroup to 12th (FBISE & BISE Rawalpindi) structured classes, study notes, and exam preparation." />
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0B1120;
+      --surface: #0F172A;
+      --surface-2: #1E293B;
+      --border: #1E293B;
+      --green: #E5C17B;
+      --green-hover: #C9A24B;
+      --gold: #D4AF6A;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    a { text-decoration: none; color: inherit; }
+
+    /* Navbar */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(11, 18, 16, 0.92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 6%; display: flex; align-items: center; justify-content: space-between;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-badge {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--green), #9A7424);
+      display: grid; place-items: center; font-weight: 800; font-size: 16px; color: #062019;
+    }
+    .brand-name { font-weight: 800; font-size: 16px; line-height: 1.2; }
+    .brand-sub { font-size: 11.5px; color: var(--green); font-weight: 600; }
+    nav { display: flex; align-items: center; gap: 26px; font-size: 14.5px; color: var(--muted); font-weight: 500; }
+    nav a:hover { color: var(--text); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .btn-outline {
+      padding: 9px 18px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface); font-size: 14px; font-weight: 600; transition: 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--green); }
+    .btn-green {
+      padding: 9px 18px; border-radius: 8px; background: var(--green);
+      color: #062019; font-size: 14px; font-weight: 700; transition: 0.2s; border: none; cursor: pointer;
+    }
+    .btn-green:hover { background: var(--green-hover); color: #fff; }
+
+    /* Hero */
+    .hero {
+      max-width: 1180px; margin: 0 auto; padding: 75px 6% 85px;
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px; align-items: center;
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(234, 179, 8, 0.12); border: 1px solid rgba(234, 179, 8, 0.35);
+      color: #E5C17B; padding: 6px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 600; margin-bottom: 22px;
+    }
+    .hero h1 { font-size: 52px; font-weight: 800; line-height: 1.12; letter-spacing: -1px; margin-bottom: 20px; }
+    .hero h1 span { color: var(--green); }
+    .hero p { color: var(--muted); font-size: 16.5px; max-width: 540px; margin-bottom: 30px; }
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 22px; }
+    .hero-btns .btn-green, .hero-btns .btn-outline { padding: 13px 24px; font-size: 15px; }
+    .hero-note { font-size: 13.5px; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+
+    /* Right Highlights Card (No Fake Toppers) */
+    .info-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 28px; box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+    }
+    .info-card-label {
+      font-size: 11.5px; font-weight: 700; letter-spacing: 1.4px; color: var(--gold);
+      text-transform: uppercase; margin-bottom: 18px; display: block;
+    }
+    .info-row {
+      display: flex; align-items: center; gap: 14px; padding: 15px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .info-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .tag-box {
+      min-width: 54px; height: 42px; border-radius: 10px;
+      background: rgba(229, 193, 123, 0.14); border: 1px solid rgba(229, 193, 123, 0.3);
+      color: var(--green); font-weight: 800; font-size: 13px; display: grid; place-items: center;
+    }
+    .info-row strong { display: block; font-size: 15px; color: var(--text); }
+    .info-row span { font-size: 13px; color: var(--muted); }
+
+    /* Sections */
+    section { padding: 75px 6%; max-width: 1180px; margin: 0 auto; }
+    .sec-head { margin-bottom: 36px; }
+    .sec-head span { color: var(--green); font-size: 12.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; }
+    .sec-head h2 { font-size: 34px; font-weight: 800; margin-top: 6px; letter-spacing: -0.5px; }
+
+    /* Tabs & Program Cards */
+    .tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 30px; }
+    .tab-btn {
+      padding: 10px 18px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--muted); font-weight: 600; font-size: 14px; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--green); color: #062019; border-color: var(--green); font-weight: 700; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 22px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 26px; display: flex; flex-direction: column; transition: 0.2s;
+    }
+    .card:hover { border-color: var(--green); transform: translateY(-3px); }
+    .card-badge {
+      font-size: 11.5px; font-weight: 700; color: var(--gold);
+      background: rgba(234, 179, 8, 0.1); padding: 4px 10px; border-radius: 6px; width: fit-content; margin-bottom: 12px;
+    }
+    .card h3 { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+    .card p { font-size: 14px; color: var(--muted); margin-bottom: 16px; }
+    .card ul { padding-left: 18px; color: #CBD5E1; font-size: 14px; line-height: 1.85; margin-bottom: 22px; flex-grow: 1; }
+
+    /* Contact & Footer */
+    .contact-box {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 36px; display: grid; grid-template-columns: 1fr 1.2fr; gap: 36px;
+    }
+    input, select, textarea {
+      width: 100%; padding: 12px 14px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--text); font-size: 14px; margin-bottom: 14px;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--green); }
+    footer {
+      border-top: 1px solid var(--border); padding: 34px 6%; text-align: center;
+      color: var(--muted); font-size: 13.5px; margin-top: 40px;
+    }
+    @media (max-width: 860px) {
+      .hero, .contact-box { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 38px; }
+      nav { display: none; }
+    }
+  </style>
+<style>
+  body.light-mode {
+    --bg: #F4F7F6;
+    --surface: #FFFFFF;
+    --surface-2: #EEF2F1;
+    --border: #D5E0DC;
+    --text: #0F172A;
+    --muted: #475569;
+  }
+  body.light-mode header { background: rgba(255, 255, 255, 0.94) !important; }
+  body.light-mode .card,
+  body.light-mode .info-card,
+  body.light-mode .contact-box { background: #FFFFFF !important; border-color: #D5E0DC !important; box-shadow: 0 10px 28px rgba(15,23,42,0.06) !important; }
+  body.light-mode .card ul,
+  body.light-mode #about p,
+  body.light-mode #desk p { color: #334155 !important; }
+  body.light-mode #desk h3,
+  body.light-mode #about h3,
+  body.light-mode footer strong { color: #0F172A !important; }
+  body.light-mode .btn-outline { background: #FFFFFF !important; color: #0F172A !important; border-color: #CBD5E1 !important; }
+  body.light-mode input,
+  body.light-mode select,
+  body.light-mode textarea { background: #F8FAFC !important; color: #0F172A !important; border-color: #CBD5E1 !important; }
+  body.light-mode .tab-btn:not(.active) { background: #FFFFFF !important; color: #0F172A !important; border-color: #CBD5E1 !important; }
+  body.light-mode .pill { background: rgba(234, 179, 8, 0.16) !important; color: #854D0E !important; border-color: #D4AF6A !important; }
+  .theme-toggle-btn {
+    width: 38px; height: 38px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--surface); color: #E5C17B; font-size: 16px; cursor: pointer;
+    display: inline-grid; place-items: center; transition: 0.2s;
+  }
+  body.light-mode .theme-toggle-btn { color: #0F172A; }
+  .theme-toggle-btn:hover { border-color: var(--green); }
+</style>
+<script>
+  function toggleTusaTheme() {
+    document.body.classList.toggle('light-mode');
+    const isLight = document.body.classList.contains('light-mode');
+    localStorage.setItem('tusaTheme', isLight ? 'light' : 'dark');
+    const btn = document.getElementById('themeToggleBtn');
+    if (btn) btn.textContent = isLight ? '🌙' : '☀️';
+  }
+  window.addEventListener('DOMContentLoaded', () => {
+    if (localStorage.getItem('tusaTheme') === 'light') {
+      document.body.classList.add('light-mode');
+      const btn = document.getElementById('themeToggleBtn');
+      if (btn) btn.textContent = '🌙';
+    }
+  });
+</script>
+<style>
+  header { padding: 10px 4% !important; gap: 18px !important; }
+  .brand { flex-shrink: 0 !important; }
+  .brand-badge { width: 46px !important; height: 42px !important; font-size: 13.5px !important; letter-spacing: 0.3px; flex-shrink: 0 !important; }
+  .brand-name { font-size: 15.5px !important; white-space: nowrap !important; }
+  .brand-sub { font-size: 11px !important; white-space: nowrap !important; }
+  nav { gap: 22px !important; flex-shrink: 0 !important; }
+  nav a { white-space: nowrap !important; font-size: 14px !important; }
+  .nav-actions { gap: 10px !important; flex-shrink: 0 !important; }
+  .nav-actions .btn-outline,
+  .nav-actions .btn-green { white-space: nowrap !important; padding: 9px 16px !important; font-size: 13.5px !important; }
+  @media (max-width: 1140px) {
+    nav { display: none !important; }
+  }
+</style>
+  <link rel="icon" href="./logo.png">
+<style id="tusa-emerald-slate-gold">
+  :root {
+    --bg: #0B1120 !important;
+    --surface: #0F172A !important;
+    --surface-2: #1E293B !important;
+    --border: #1E293B !important;
+    --green: #E5C17B !important;
+    --green-hover: #C9A24B !important;
+    --gold: #E5C17B !important;
+    --text: #F8FAFC !important;
+    --muted: #94A3B8 !important;
+  }
+  body:not(.light-mode) {
+    background-color: #0B1120 !important;
+    color: #F8FAFC !important;
+  }
+  body:not(.light-mode) header {
+    background: rgba(11, 17, 32, 0.94) !important;
+    border-bottom: 1px solid #1E293B !important;
+  }
+  body:not(.light-mode) .card,
+  body:not(.light-mode) .info-card,
+  body:not(.light-mode) .contact-box,
+  body:not(.light-mode) #tusaAuthModal > div,
+  body:not(.light-mode) #tusaLmsModal > div {
+    background: #0F172A !important;
+    border: 1px solid #1E293B !important;
+  }
+  body:not(.light-mode) .card:hover {
+    border-color: #E5C17B !important;
+  }
+  body:not(.light-mode) .pill,
+  body:not(.light-mode) .card-badge {
+    background: rgba(229, 193, 123, 0.12) !important;
+    border: 1px solid rgba(229, 193, 123, 0.35) !important;
+    color: #E5C17B !important;
+  }
+  body:not(.light-mode) .info-card-label {
+    color: #E5C17B !important;
+  }
+  body:not(.light-mode) .btn-green,
+  body:not(.light-mode) .tab-btn.active {
+    background: #E5C17B !important;
+    color: #05221B !important;
+    border-color: #E5C17B !important;
+  }
+  body:not(.light-mode) .btn-green:hover {
+    background: #C9A24B !important;
+    color: #FFFFFF !important;
+  }
+  body:not(.light-mode) .btn-outline,
+  body:not(.light-mode) .tab-btn:not(.active),
+  body:not(.light-mode) .theme-toggle-btn {
+    background: #0F172A !important;
+    border-color: #293548 !important;
+    color: #F8FAFC !important;
+  }
+  body:not(.light-mode) .btn-outline:hover {
+    border-color: #E5C17B !important;
+  }
+  body:not(.light-mode) input,
+  body:not(.light-mode) select,
+  body:not(.light-mode) textarea {
+    background: #0B1120 !important;
+    border-color: #293548 !important;
+    color: #F8FAFC !important;
+  }
+  body:not(.light-mode) #contact-ceo > div:first-child {
+    background: linear-gradient(135deg, #0F172A 0%, #3D2E0F 60%, #9A7424 100%) !important;
+    border: 1px solid rgba(229, 193, 123, 0.45) !important;
+  }
+  body:not(.light-mode) footer {
+    background: #080D19 !important;
+    border-top: 1px solid #1E293B !important;
+  }
+</style>
+
+<style id="tusa-pure-charcoal-theme">
+  :root {
+    --bg: #070708 !important;
+    --surface: #121215 !important;
+    --surface-2: #1C1C21 !important;
+    --border: #2A2A30 !important;
+    --green: #E5C17B !important;
+    --green-hover: #C9A24B !important;
+    --gold: #F3D078 !important;
+    --text: #FFFFFF !important;
+    --muted: #D4D4D8 !important;
+  }
+  html, body:not(.light-mode) {
+    background: #070708 !important;
+    background-color: #070708 !important;
+    color: #FFFFFF !important;
+  }
+  body:not(.light-mode) header {
+    background: rgba(7, 7, 8, 0.96) !important;
+    border-bottom: 1px solid rgba(243, 208, 120, 0.35) !important;
+  }
+  body:not(.light-mode) .card,
+  body:not(.light-mode) .info-card,
+  body:not(.light-mode) .contact-box,
+  body:not(.light-mode) #tusaAuthModal > div,
+  body:not(.light-mode) #tusaLmsModal > div,
+  body:not(.light-mode) #tusaAiBox {
+    background: #121215 !important;
+    border: 1px solid #2A2A30 !important;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.8) !important;
+  }
+  body:not(.light-mode) .card:hover {
+    border-color: #F3D078 !important;
+  }
+  body:not(.light-mode) .btn-outline,
+  body:not(.light-mode) .tab-btn:not(.active),
+  body:not(.light-mode) .theme-toggle-btn,
+  body:not(.light-mode) input,
+  body:not(.light-mode) select,
+  body:not(.light-mode) textarea {
+    background: #18181B !important;
+    border-color: #323238 !important;
+    color: #FFFFFF !important;
+  }
+  body:not(.light-mode) #contact-ceo > div:first-child {
+    background: linear-gradient(135deg, #121215 0%, #3D2E0F 60%, #9A7424 100%) !important;
+    border: 1.5px solid #F3D078 !important;
+  }
+  body:not(.light-mode) footer {
+    background: #040405 !important;
+    border-top: 1px solid #2A2A30 !important;
+  }
+</style>
+<style id="tusa-pure-gold-theme">
+  :root {
+    --green: #E5C17B !important;
+    --green-hover: #C9A24B !important;
+    --gold: #F3D078 !important;
+  }
+  .btn-green,
+  .tab-btn.active,
+  #tusaAiBtn {
+    background: linear-gradient(135deg, #F3D078 0%, #C9A24B 100%) !important;
+    color: #09090B !important;
+    border-color: #F3D078 !important;
+  }
+  .btn-green:hover,
+  #tusaAiBtn:hover {
+    background: linear-gradient(135deg, #FDE68A 0%, #D4AF37 100%) !important;
+    color: #000000 !important;
+  }
+  .hero h1 span,
+  .sec-head span,
+  .brand-sub,
+  .tag-box {
+    color: #F3D078 !important;
+  }
+  .tag-box {
+    background: rgba(243, 208, 120, 0.14) !important;
+    border-color: rgba(243, 208, 120, 0.4) !important;
+  }
+  #contact-ceo > div:first-child {
+    background: linear-gradient(135deg, #121215 0%, #3A2A0D 65%, #5C4314 100%) !important;
+    border: 1.5px solid #F3D078 !important;
+  }
+  #tusaAdPopup > div {
+    background: linear-gradient(145deg, #121215 0%, #2D210A 100%) !important;
+    border: 2px solid #F3D078 !important;
+  }
+  #tusaAiBox > div:first-child {
+    background: linear-gradient(135deg, #3A2A0D 0%, #5C4314 100%) !important;
+  }
+</style>
+
+<style id="tusa-pro-responsive">header { display: flex !important; align-items: center !important; justify-content: space-between !important; flex-wrap: nowrap !important; padding: 12px 5% !important; gap: 16px !important; } .brand { min-width: 0 !important; flex-shrink: 1 !important; } .brand-name { white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; } .nav-actions { display: flex !important; align-items: center !important; gap: 10px !important; flex-shrink: 0 !important; } #tusaMenuBtn { display: none; background: #18181B; border: 1px solid #F3D078; color: #F3D078; border-radius: 8px; width: 38px; height: 38px; font-size: 18px; cursor: pointer; place-items: center; } @media (max-width: 1250px) { nav { display: none !important; } #tusaMenuBtn { display: inline-grid !important; } } @media (max-width: 640px) { .brand-sub { display: none !important; } .brand-name { font-size: 14px !important; } .nav-actions .btn-outline, .nav-actions .btn-green { padding: 7px 11px !important; font-size: 12.5px !important; } } #tusaMobileDrawer { display: none; position: fixed; top: 74px; left: 0; right: 0; background: #121215; border-bottom: 1.5px solid #F3D078; padding: 18px 6%; z-index: 999; flex-direction: column; gap: 14px; box-shadow: 0 20px 40px rgba(0,0,0,0.85); } #tusaMobileDrawer a { color: #FFFFFF; font-weight: 700; font-size: 15px; padding: 6px 0; border-bottom: 1px solid #2A2A30; }</style>
+<style id="tusa-zero-overlap">.brand { flex-shrink: 1 !important; min-width: 0 !important; overflow: hidden !important; } .brand > div { min-width: 0 !important; overflow: hidden !important; } .brand-name { overflow: hidden !important; text-overflow: ellipsis !important; white-space: nowrap !important; } @media (max-width: 900px) { .brand > div { display: none !important; } } #tusaAiBtn { padding: 9px 14px !important; font-size: 12.5px !important; bottom: 14px !important; right: 14px !important; max-width: 48vw !important; white-space: nowrap !important; }</style>
+<style>@media (max-width: 1050px) { .brand-title-wrap { display: none !important; } }</style>
+
+/* PROFESSIONAL RESPONSIVE HEADER FIX */
+header {
+  width: 100%;
+  max-width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+.brand-title-wrap {
+  min-width: 0;
+}
+
+.brand-name {
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.nav-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+@media (max-width: 900px) {
+  header {
+    padding: 12px 3% !important;
+  }
+
+  nav {
+    display: none !important;
+  }
+}
+</head><body>
+  <header>
+    <a href="#home" class="brand" style="display:flex;align-items:center;gap:12px;text-decoration:none;"><img src="./logo.png" alt="TUSA Logo" style="width:50px;height:50px;object-fit:contain;border-radius:10px;background:#121215;padding:4px;border:1.5px solid #F3D078;filter:sepia(100%) saturate(300%) brightness(105%) hue-rotate(5deg);display:block;flex-shrink:0;" /><div><span class="brand-title-wrap"><div class="brand-name" style="font-size:16px;font-weight:800;line-height:1.2;">The Unity Scholars Academy</div><div class="brand-sub" style="font-size:11.5px;font-weight:700;">Rawalpindi &bull; Empowering Minds</div></span></div></a>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#classes">Classes (PG–12th)</a>
+      <a href="#resources">Resources</a>
+      <a href="#about">About TUSA</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-actions" id="tusaNavActions">
+      <button type="button" id="themeToggleBtn" class="theme-toggle-btn" onclick="toggleTusaTheme()" title="Switch Dark / Light Mode">&#9728;&#65039;</button>
+      <button type="button" id="navLoginBtn" class="btn-outline" onclick="openTusaAuth('login')" style="color:inherit;cursor:pointer;">Log in</button>
+      <button type="button" id="navSignupBtn" class="btn-green" onclick="openTusaAuth('signup')">Sign up</button>
+      <span id="navUserBadge" style="display:none;align-items:center;gap:10px;font-size:13.5px;font-weight:700;color:#E5C17B;">
+        <span id="navUserName"></span>
+        <button type="button" onclick="logoutTusaUser()" class="btn-outline" style="padding:7px 12px;font-size:12.5px;color:inherit;cursor:pointer;">Log out</button>
+      </span>
+    <button type="button" id="tusaMenuBtn" onclick="var d=document.getElementById('tusaMobileDrawer');d.style.display=(d.style.display==='flex')?'none':'flex';" aria-label="Menu">&#9776;</button></div></header><div id="tusaMobileDrawer"><a href="#home" onclick="this.parentElement.style.display='none'">Home</a><a href="#classes" onclick="this.parentElement.style.display='none'">Classes (PG–12th)</a><a href="#resources" onclick="this.parentElement.style.display='none'">Resources</a><a href="#about" onclick="this.parentElement.style.display='none'">About TUSA</a><a href="#contact" onclick="this.parentElement.style.display='none'">Contact</a></div>
+
+  <div class="hero" id="home">
+    <div>
+      <div class="pill">&#127891; Admissions open &bull; Playgroup to 12th</div>
+      <h1>Academic <span>excellence</span> starts right here</h1>
+      <p>
+        Board-focused coaching and structured learning for Playgroup to Class 12th (FBISE &amp; BISE Rawalpindi) by The Unity Scholars Academy. Clear concepts, chapter notes, and guided exam preparation.
+      </p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn-green">Register now &rarr;</a>
+        <a href="#classes" class="btn-outline">Explore classes</a>
+      </div>
+      <div class="hero-note">&#128205; Rawalpindi &bull; Playgroup, Primary, Matric &amp; Intermediate</div>
+    </div>
+
+    <div class="info-card">
+      <span class="info-card-label">TUSA ACADEMIC HIGHLIGHTS</span>
+      <div class="info-row">
+        <div class="tag-box">PG–8th</div>
+        <div>
+          <strong>Early Years, Primary &amp; Middle</strong>
+          <span>Strong reading, math, science &amp; language foundations</span>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="tag-box">SSC</div>
+        <div>
+          <strong>9th &amp; 10th (Matric — Science &amp; Arts)</strong>
+          <span>FBISE &amp; BISE Rawalpindi syllabus with test series</span>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="tag-box">HSSC</div>
+        <div>
+          <strong>11th &amp; 12th (FSc Pre-Med, Pre-Eng &amp; ICS)</strong>
+          <span>Concept-driven lectures, numericals &amp; SLO prep</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+    <section id="classes">
+    <div class="sec-head">
+      <span>Academic Curriculum</span>
+      <h2>Classes &amp; Subjects (Playgroup to 12th)</h2>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="filterTusa('all', this)">All Classes (PG–12th)</button>
+      <button class="tab-btn" onclick="filterTusa('early', this)">Playgroup – Prep</button>
+      <button class="tab-btn" onclick="filterTusa('primary', this)">Class 1st – 8th</button>
+      <button class="tab-btn" onclick="filterTusa('matric', this)">9th &amp; 10th (Matric)</button>
+      <button class="tab-btn" onclick="filterTusa('inter', this)">11th &amp; 12th (FSc / ICS)</button>
+    </div>
+
+    <div class="grid">
+      <div class="card tusa-item" data-cat="early">
+        <span class="card-badge">EARLY YEARS</span>
+        <h3>Playgroup, Nursery &amp; Prep</h3>
+        <p>Supportive early foundation in reading, numbers, and moral values.</p>
+        <ul>
+          <li>English Phonics, Reading &amp; Handwriting</li>
+          <li>Basic Mathematics &amp; Number Concepts</li>
+          <li>Urdu Qaida, Reading &amp; Writing</li>
+          <li>General Knowledge &amp; Islamiat</li>
+        </ul>
+        <a href="#contact" onclick="pickClass('Playgroup – Prep')" class="btn-outline" style="text-align:center;">Apply for Early Years &rarr;</a>
+      </div>
+
+      <div class="card tusa-item" data-cat="primary">
+        <span class="card-badge">PRIMARY &amp; MIDDLE</span>
+        <h3>Class 1st to 8th</h3>
+        <p>Core academic clarity ahead of secondary board classes.</p>
+        <ul>
+          <li>Mathematics (Arithmetic, Algebra &amp; Geometry)</li>
+          <li>English Grammar &amp; Creative Writing</li>
+          <li>General Science &amp; Computer Science</li>
+          <li>Urdu, Islamiat &amp; Social Studies</li>
+        </ul>
+        <a href="#contact" onclick="pickClass('Class 1st – 8th')" class="btn-outline" style="text-align:center;">Apply for Class 1st–8th &rarr;</a>
+      </div>
+
+      <div class="card tusa-item" data-cat="matric">
+        <span class="card-badge">SSC &bull; FBISE &amp; RAWALPINDI</span>
+        <h3>9th &amp; 10th (Matric)</h3>
+        <p>Complete board preparation for Science and Arts groups.</p>
+        <ul>
+          <li><strong>Science:</strong> Physics, Chemistry, Bio / Comp, Math</li>
+          <li><strong>Arts:</strong> General Science, General Math, Civics, Edu</li>
+          <li><strong>Compulsory:</strong> English, Urdu, Islamiat &amp; Pak Studies</li>
+        </ul>
+        <a href="#contact" onclick="pickClass('9th & 10th Matric')" class="btn-outline" style="text-align:center;">Apply for Matric &rarr;</a>
+      </div>
+
+      <div class="card tusa-item" data-cat="inter">
+        <span class="card-badge">HSSC &bull; FSC &amp; ICS</span>
+        <h3>11th &amp; 12th (Intermediate)</h3>
+        <p>In-depth concept building and SLO-based exam practice.</p>
+        <ul>
+          <li><strong>FSc Pre-Medical:</strong> Biology, Physics, Chemistry</li>
+          <li><strong>FSc Pre-Engineering:</strong> Mathematics, Physics, Chemistry</li>
+          <li><strong>ICS:</strong> Computer Science, Math, Physics / Stats</li>
+          <li><strong>Compulsory:</strong> English, Urdu, Islamiat &amp; Pak Studies</li>
+        </ul>
+        <a href="#contact" onclick="pickClass('11th & 12th (FSc / ICS)')" class="btn-outline" style="text-align:center;">Apply for FSc / ICS &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+    <section id="resources">
+    <div class="sec-head">
+      <span>Student Support</span>
+      <h2>Learning Resources at TUSA</h2>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <span class="card-badge">NOTES</span>
+        <h3>Chapter-Wise Study Notes</h3>
+        <p>Clean, exam-focused summaries and key definitions prepared for quick revision.</p>
+      </div>
+      <div class="card">
+        <span class="card-badge">PRACTICE</span>
+        <h3>Weekly Test Series &amp; MCQs</h3>
+        <p>Regular board-pattern tests and objective practice to build exam confidence.</p>
+      </div>
+      <div class="card">
+        <span class="card-badge">MENTORSHIP</span>
+        <h3>Individual Student Attention</h3>
+        <p>Small-group guidance in Rawalpindi ensuring every student's concepts are clear.</p>
+      </div>
+    </div>
+  </section>
+
+      <section id="about">
+    <div class="sec-head">
+      <span>Academy Leadership</span>
+      <h2>Chief Executive Officer (CEO) — TUSA</h2>
+    </div>
+    <div class="card" style="padding:34px;border-left:4px solid #E5C17B;">
+      <span class="card-badge" style="margin-bottom:10px;display:inline-block;">CHIEF EXECUTIVE OFFICER (CEO)</span>
+      <h3 style="font-size:26px;margin:0 0 6px;color:#F8FAFC;">Faiza Sajid</h3>
+      <p style="font-size:15px;color:#D4AF6A;font-weight:700;margin:0 0 16px;">Education: MA English &bull; The Unity Scholars Academy (TUSA), Rawalpindi</p>
+      <p style="font-size:15.5px;color:#CBD5E1;line-height:1.75;margin:0;">
+        Leading <strong>The Unity Scholars Academy (TUSA)</strong> in Rawalpindi with a commitment to academic discipline, concept-based learning from Playgroup to Class 12th, and empowering young minds to build bright futures.
+      </p>
+    </div>
+  </section>
+
+        <section id="desk">
+    <div class="sec-head">
+      <span>Direct Support</span>
+      <h2>Message the right desk</h2>
+      <p style="color:#94A3B8;font-size:15px;margin-top:6px;">Tap the button below to message on WhatsApp or call directly for admissions &amp; LMS access (Playgroup to 12th).</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;">
+      <!-- Card 1: Muhammad Shahzaib -->
+      <div class="card" style="padding:30px;border:1px solid #1E293B;">
+        <div style="display:flex;align-items:center;gap:18px;margin-bottom:18px;">
+          <div style="width:88px;height:88px;border-radius:50%;padding:3px;background:linear-gradient(135deg,#E5C17B,#E5C17B);flex-shrink:0;display:grid;place-items:center;">
+            <img src="./shahzaib.png" alt="Muhammad Shahzaib" style="width:82px;height:82px;border-radius:50%;display:block;object-fit:cover;object-position:top center;background:#0F172A;" />
+          </div>
+          <div>
+            <span class="card-badge" style="margin-bottom:6px;display:inline-block;">ADMISSIONS &amp; INQUIRIES</span>
+            <h3 style="font-size:24px;margin:0;color:#F8FAFC;">Muhammad Shahzaib</h3>
+          </div>
+        </div>
+        <p style="font-size:14.5px;color:#94A3B8;margin:0 0 18px;line-height:1.6;">
+          Fees, batches, timings, and enrollment details for Playgroup to Class 12th (FBISE &amp; BISE Rawalpindi).
+        </p>
+        <div style="font-size:21px;font-weight:800;color:#E5C17B;margin-bottom:20px;letter-spacing:0.4px;">
+          +92 335 5272451
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px;margin-top:auto;">
+          <a href="https://wa.me." target="_blank" rel="noopener" class="btn-green" style="text-align:center;padding:13px 20px;font-size:15px;">
+            &#128172; WhatsApp
+          </a>
+          <a href="tel:+923355272451" class="btn-outline" style="text-align:center;padding:12px 20px;font-size:15px;color:#F8FAFC;">
+            &#128222; Call
+          </a>
+        </div>
+      </div>
+
+      <!-- Card 2: Muhammad Sohaib (LMS Manager) -->
+      <div class="card" style="padding:30px;border:1px solid #1E293B;">
+        <div style="display:flex;align-items:center;gap:18px;margin-bottom:18px;">
+          <div style="width:88px;height:88px;border-radius:50%;padding:3px;background:linear-gradient(135deg,#E5C17B,#E5C17B);flex-shrink:0;display:grid;place-items:center;">
+            <img src="./sohaib.png" alt="Muhammad Sohaib" style="width:82px;height:82px;border-radius:50%;display:block;object-fit:cover;object-position:top center;background:#0F172A;" />
+          </div>
+          <div>
+            <span class="card-badge" style="margin-bottom:6px;display:inline-block;">CLASS 9TH, 10TH, 11TH &amp; 12TH</span>
+            <h3 style="font-size:24px;margin:0;color:#F8FAFC;">Muhammad Sohaib</h3>
+          </div>
+        </div>
+        <p style="font-size:14.5px;color:#94A3B8;margin:0 0 18px;line-height:1.65;">
+          LMS manager for SSC (Matric) &amp; HSSC (Intermediate). Class 9th, 10th, 11th &amp; 12th students: send your admission form here for LMS access.
+        </p>
+        <div style="font-size:21px;font-weight:800;color:#E5C17B;margin-bottom:20px;letter-spacing:0.4px;">
+          +92 314 5651805
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px;margin-top:auto;">
+          <a href="https://wa.me." target="_blank" rel="noopener" class="btn-green" style="text-align:center;padding:13px 20px;font-size:15px;">
+            &#128172; WhatsApp Muhammad Sohaib
+          </a>
+          <a href="tel:+923145651805" class="btn-outline" style="text-align:center;padding:12px 20px;font-size:15px;color:#F8FAFC;">
+            &#128222; Call
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<section id="contact">
+    <div class="sec-head">
+      <span>Admissions</span>
+      <h2>Contact &amp; Enrollment</h2>
+    </div>
+    <div class="contact-box">
+      <div>
+        <h3 style="font-size:22px; margin-bottom:10px;">Start Your Academic Journey</h3>
+        <p style="color:var(--muted); font-size:14.5px; margin-bottom:20px;">
+          Reach out for admissions, fee structure, or class timings in Rawalpindi.
+        </p>
+        <p style="font-size:14px; margin-bottom:8px;"><strong>Campus:</strong> Rawalpindi, Pakistan</p>
+        <p style="font-size:14px; margin-bottom:8px;"><strong>Email:</strong> shahzaibms4457@gmail.com</p>
+        <p style="font-size:14px; color:var(--green);"><strong>Tagline:</strong> Empowering Minds, Building Futures.</p>
+      </div>
+      <form onsubmit="submitTusaForm(event)">
+        <input type="text" id="stName" placeholder="Student Full Name" required />
+        <input type="text" id="stPhone" placeholder="Phone / WhatsApp Number" required />
+        <select id="stClass">
+          <option value="Playgroup – Prep">Playgroup – Prep</option>
+          <option value="Class 1st – 8th">Class 1st – 8th</option>
+          <option value="9th & 10th Matric">9th &amp; 10th (Matric)</option>
+          <option value="11th & 12th (FSc / ICS)">11th &amp; 12th (FSc / ICS)</option>
+        </select>
+        <textarea id="stMsg" rows="3" placeholder="Any message or preferred subjects..."></textarea>
+        <button type="submit" class="btn-green" style="width:100%; padding:13px;">Submit Admission Inquiry</button>
+        <p id="formNote" style="margin-top:12px; font-size:13.5px; color:var(--green); display:none;"></p>
+      </form>
+    </div>
+  </section>
+
+    <section id="contact-ceo" style="padding-top:20px;">
+    <div style="background:linear-gradient(135deg,#0D9459,#0B7A49);border-radius:20px;padding:34px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:32px;align-items:center;box-shadow:0 20px 50px rgba(0,0,0,0.4);">
+      <div style="max-width:250px;margin:0 auto;">
+        <img src="./ceo.jpg" alt="Faiza Sajid — CEO" style="width:100%;height:260px;object-fit:cover;border-radius:16px;border:3px solid rgba(255,255,255,0.28);display:block;" />
+      </div>
+      <div style="grid-column:span 2;">
+        <span style="display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:1.5px;color:#E5C17B;text-transform:uppercase;margin-bottom:8px;">LEADERSHIP &bull; FAIZA SAJID (MA ENGLISH)</span>
+        <h2 style="font-size:34px;font-weight:800;color:#FFFFFF;margin:0 0 10px;line-height:1.15;">Contact the <span style="color:#E5C17B;">CEO</span></h2>
+        <p style="color:#ECFDF5;font-size:15px;max-width:560px;margin:0 0 16px;line-height:1.6;">
+          Academic guidance, feedback, complaints, or parent inquiries—feel free to reach out directly to CEO <strong>Faiza Sajid</strong> at The Unity Scholars Academy (TUSA).
+        </p>
+        <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(5,46,22,0.35);color:#ECFDF5;padding:6px 14px;border-radius:999px;font-size:12.5px;font-weight:600;margin-bottom:16px;">
+          &#9201; Direct response within 24–48 hours
+        </div>
+        <div style="font-size:22px;font-weight:800;color:#E5C17B;margin-bottom:20px;letter-spacing:0.5px;">
+          +92 317 9787456
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <a href="https://wa.me" target="_blank" rel="noopener" style="background:#E5C17B;color:#FFFFFF;padding:12px 22px;border-radius:10px;font-weight:700;font-size:14.5px;border:1px solid rgba(255,255,255,0.25);display:inline-flex;align-items:center;gap:8px;">
+            &#128172; WhatsApp the CEO
+          </a>
+          <a href="tel:+923179787456" style="background:rgba(5,46,22,0.25);color:#FFFFFF;padding:12px 22px;border-radius:10px;font-weight:600;font-size:14.5px;border:1px solid rgba(255,255,255,0.4);display:inline-flex;align-items:center;gap:8px;">
+            &#128222; Call
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:18px;background:rgba(234,179,8,0.08);border:1px solid rgba(234,179,8,0.28);border-radius:12px;padding:16px 20px;color:#CBD5E1;font-size:13.5px;line-height:1.6;">
+      &#128161; <strong style="color:#E5C17B;">Get a faster reply:</strong> Always include the student's full name, class (Playgroup to 12th), and board (FBISE / BISE Rawalpindi) when messaging on WhatsApp.
+    </div>
+  </section>
+
+  <footer style="border-top:1px solid #1E293B;padding:55px 6% 28px;text-align:left;margin-top:50px;">
+    <div style="max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:36px;padding-bottom:36px;border-bottom:1px solid #1E293B;">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+          <img src="./logo.png" alt="The Unity Scholars Academy Logo" style="width:96px;height:96px;object-fit:contain;border-radius:14px;background:radial-gradient(circle,#FFFDF5 0%,#F3E5AB 100%);padding:6px;border:2px solid #F3D078;box-shadow:0 6px 22px rgba(243,208,120,0.45);filter:contrast(1.25) saturate(1.2);display:block;flex-shrink:0;" />
+          <div>
+            <strong style="display:block;color:#F8FAFC;font-size:15px;">The Unity Scholars Academy</strong>
+            <span style="font-size:11.5px;color:#E5C17B;">Empowering Minds, Building Futures</span>
+          </div>
+        </div>
+        <p style="font-size:13.5px;color:#94A3B8;line-height:1.65;">
+          Playgroup to Class 12th (FBISE &amp; BISE Rawalpindi) structured coaching, chapter notes, and guided exam preparation in Rawalpindi.
+        </p>
+      </div>
+      <div>
+        <strong style="display:block;color:#F8FAFC;font-size:14px;margin-bottom:14px;">Explore</strong>
+        <div style="display:flex;flex-direction:column;gap:9px;font-size:13.5px;color:#94A3B8;">
+          <a href="#home">Home</a>
+          <a href="#classes">Classes (PG–12th)</a>
+          <a href="#resources">Resources</a>
+          <a href="#about">Leadership</a>
+        </div>
+      </div>
+      <div>
+        <strong style="display:block;color:#F8FAFC;font-size:14px;margin-bottom:14px;">Admissions Desk</strong>
+        <div style="display:flex;flex-direction:column;gap:9px;font-size:13.5px;color:#94A3B8;">
+          <span>Muhammad Shahzaib</span>
+          <a href="https://wa.me" target="_blank" rel="noopener">+92 335 5272451</a>
+          <a href="mailto:shahzaibms4457@gmail.com">shahzaibms4457@gmail.com</a>
+        </div>
+      </div>
+      <div>
+        <strong style="display:block;color:#F8FAFC;font-size:14px;margin-bottom:14px;">CEO Office</strong>
+        <div style="display:flex;flex-direction:column;gap:9px;font-size:13.5px;color:#94A3B8;">
+          <span>Faiza Sajid (MA English)</span>
+          <a href="https://wa.me" target="_blank" rel="noopener">+92 317 9787456</a>
+          <a href="#contact">Enrollment Form</a>
+        </div>
+      </div>
+    </div>
+    <div style="max-width:1180px;margin:20px auto 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:13px;color:#94A3B8;">
+      <span>&copy; 2026 The Unity Scholars Academy (TUSA). All rights reserved.</span>
+      <span>Rawalpindi, Pakistan &bull; Empowering Minds, Building Futures.</span>
+    </div>
+  </footer>
+
+  <!-- Ask TUSA Study AI -->
+  <button type="button" id="tusaAiBtn" onclick="var b=document.getElementById('tusaAiBox');b.style.display=(b.style.display==='flex')?'none':'flex';" style="position:fixed;bottom:14px;right:14px;z-index:9999;background:#E5C17B;color:#09090B;border:1.5px solid #F3D078;border-radius:999px;padding:8px 14px;font-weight:800;font-size:12px;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,0.6);">&#10024; Ask TUSA Study AI</button>
+
+  <div id="tusaAiBox" style="display:none;position:fixed;bottom:84px;right:24px;z-index:9999;width:350px;max-width:calc(100vw - 32px);background:#0F172A;border:1px solid #E5C17B;border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,0.65);overflow:hidden;flex-direction:column;"><div style="background:#3D2E0F;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;"><strong style="color:#fff;font-size:15px;">&#10024; TUSA Study AI</strong><button type="button" onclick="document.getElementById('tusaAiBox').style.display='none';" style="background:none;border:none;color:#fff;font-size:20px;cursor:pointer;">&times;</button></div><div id="tusaAiMessages" style="padding:14px;height:240px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;font-size:13.5px;background:#0B1120;color:#F8FAFC;"><div style="background:#0F172A;border:1px solid #1E293B;padding:10px;border-radius:10px;">Assalam-o-Alaikum! Koi bhi study question poochein!</div></div><form onsubmit="event.preventDefault();var i=document.getElementById('tusaAiInput'),m=i.value.trim(),b=document.getElementById('tusaAiMessages');if(!m)return;b.innerHTML+='<div style=align-self:flex-end;background:#E5C17B;color:#05221B;padding:8px 12px;border-radius:10px;font-weight:700>'+m+'</div>';i.value='';fetch('https://pollinations.ai('Answer clearly for a Pakistani student: '+m)).then(r=>r.text()).then(t=>{b.innerHTML+='<div style=background:#0F172A;border:1px solid #1E293B;padding:10px;border-radius:10px;line-height:1.5>'+t.replace(/\n/g,'<br>')+'</div>';b.scrollTop=b.scrollHeight;});" style="display:flex;gap:8px;padding:10px;background:#0F172A;border-top:1px solid #1E293B;"><input type="text" id="tusaAiInput" placeholder="Study question likhein..." required style="margin:0;padding:8px 10px;font-size:13px;border-radius:8px;background:#0B1120;border:1px solid #293548;color:#F8FAFC;flex:1;" /><button type="submit" style="background:#E5C17B;color:#05221B;border:none;border-radius:8px;padding:0 14px;font-weight:800;cursor:pointer;">Ask</button></form></div>
+
+  <!-- Admissions Open 9th to 12th Popup -->
+  <div id="tusaAdPopup" style="display:flex;position:fixed;inset:0;background:rgba(5,10,20,0.82);backdrop-filter:blur(8px);z-index:9998;align-items:center;justify-content:center;padding:20px;"><div style="background:linear-gradient(145deg,#0F172A,#261C09);border:2px solid #E5C17B;border-radius:20px;max-width:440px;width:100%;padding:30px 24px;position:relative;text-align:center;"><button type="button" onclick="document.getElementById('tusaAdPopup').style.display='none';" style="position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:50%;background:#0F172A;border:1px solid #E5C17B;color:#E5C17B;font-size:18px;cursor:pointer;">&times;</button><span style="display:inline-block;background:rgba(229,193,123,0.16);border:1px solid #E5C17B;color:#E5C17B;font-size:11px;font-weight:800;padding:4px 12px;border-radius:999px;margin-bottom:12px;">&#127891; ADMISSIONS OPEN &bull; RAWALPINDI</span><h2 style="font-size:26px;font-weight:800;color:#fff;margin:0 0 10px;">Class <span style="color:#E5C17B;">9th to 12th</span> Admissions Open!</h2><p style="font-size:14px;color:#CBD5E1;margin:0 0 18px;line-height:1.6;">Matric (Science &amp; Arts), FSc (Pre-Med &amp; Pre-Eng) &amp; ICS — FBISE &amp; BISE Rawalpindi.</p><a href="https://wa.me." target="_blank" rel="noopener" style="display:block;background:#E5C17B;color:#05221B;padding:12px 14px;border-radius:10px;font-weight:800;font-size:13.5px;white-space:nowrap;text-decoration:none;margin-bottom:10px;">&#128172; WhatsApp: +92 335 5272451</a><a href="#contact" onclick="document.getElementById('tusaAdPopup').style.display='none';" style="display:block;background:#0B1120;color:#fff;border:1px solid #293548;padding:10px;border-radius:10px;font-size:13.5px;text-decoration:none;">Fill Admission Form &rarr;</a></div></div>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
