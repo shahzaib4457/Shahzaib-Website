@@ -1,0 +1,50 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — Unity Scholars Academy</title>
+  <style>
+    *{box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+    body{background:#070708;color:#fff;margin:0;padding:24px 4%}
+    .box{max-width:980px;margin:0 auto;background:#121215;border:1.5px solid #C89B3C;border-radius:16px;padding:24px}
+    input{padding:11px 14px;border-radius:8px;border:1px solid #C89B3C;background:#09090B;color:#fff;font-size:15px}
+    button{background:linear-gradient(135deg,#F3D078,#C89B3C);color:#09090B;border:none;padding:11px 20px;border-radius:8px;font-weight:800;cursor:pointer}
+    table{width:100%;border-collapse:collapse;margin-top:18px;font-size:14px}
+    th,td{padding:12px;border-bottom:1px solid #2A2A30;text-align:left}
+    th{color:#C89B3C;background:#18181B}
+  </style>
+</head>
+<body>
+  <div id="lockBox" class="box" style="max-width:420px;margin-top:80px;text-align:center;">
+    <h2 style="color:#C89B3C;margin-top:0;">&#128274; USA Admin Login</h2>
+    <p style="color:#A1A1AA;font-size:14px;">Enter Admin Password to view Student Logins</p>
+    <input type="password" id="admPass" placeholder="Enter Password" style="width:100%;margin-bottom:12px;">
+    <button onclick="unlockAdmin()" style="width:100%;">Open Dashboard</button>
+  </div>
+
+  <div id="dashBox" class="box" style="display:none;">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+      <div><span style="color:#C89B3C;font-size:12px;font-weight:800;">UNITY SCHOLARS ACADEMY</span><h2 style="margin:4px 0 0;">Live Student Logins &amp; Registrations</h2></div>
+      <div style="display:flex;gap:10px;"><button onclick="loadRows()">&#8635; Refresh Data</button><a href="./index.html" style="color:#C89B3C;text-decoration:none;padding:10px 14px;border:1px solid #C89B3C;border-radius:8px;font-weight:700;">&larr; Website</a></div>
+    </div>
+    <div style="overflow-x:auto;"><table id="tbl"><thead><tr><th>Date &amp; Time</th><th>Action</th><th>Student Name</th><th>Class / Info</th><th>Phone / Email</th></tr></thead><tbody id="tbody"><tr><td colspan="5">Loading student records...</td></tr></tbody></table></div>
+  </div>
+
+  <script>
+    function unlockAdmin(){
+      if(document.getElementById('admPass').value === 'usa2026'){
+        document.getElementById('lockBox').style.display='none';
+        document.getElementById('dashBox').style.display='block';
+        loadRows();
+      } else { alert('Wrong Admin Password!'); }
+    }
+    function loadRows(){
+      fetch('https://script.google.com/macros/s/AKfycbx2eOiYvVK8ilPoTPIKnsAsaPTr-WKh3ahfe4KPgLQqQfbVDJFCZ1TBmDnIZhrqwHnQ/exec').then(r=>r.json()).then(rows=>{
+        const tb = document.getElementById('tbody');
+        if(!rows || rows.length <= 1){ tb.innerHTML='<tr><td colspan="5">No student logins recorded yet.</td></tr>'; return; }
+        tb.innerHTML = rows.slice(1).reverse().map(r=>'<tr>'+r.map(c=>'<td>'+(c||'-')+'</td>').join('')+'</tr>').join('');
+      }).catch(()=>{ document.getElementById('tbody').innerHTML='<tr><td colspan="5">Error loading data.</td></tr>'; });
+    }
+  </script>
+</body>
+</html>
